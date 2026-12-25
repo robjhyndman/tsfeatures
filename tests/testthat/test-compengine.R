@@ -29,3 +29,17 @@ if (require(testthat)) {
     expect_equal(z[4], c(firstmin_ac = 21))
   })
 }
+
+test_that("motiftwo_entro3() uses the complete patterns of a series with missing values", {
+  y <- c(1, 2, 5, 9, 1, 8, 2, 7, 7, 1, 3, 9)
+  b <- c(0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1)
+  entropy <- function(b) {
+    p <- prop.table(table(apply(na.omit(embed(b, 3)), 1, paste, collapse = "")))
+    -sum(p * log(p))
+  }
+  expect_equal(motiftwo_entro3(y), entropy(b))
+
+  y[5] <- NA
+  b[5] <- NA
+  expect_equal(motiftwo_entro3(y), entropy(b))
+})

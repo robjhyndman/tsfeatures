@@ -347,49 +347,10 @@ motiftwo_entro3 <- function(y) {
     warning("Time series too short")
   }
 
-  r1 <- yBin == 1
-  r0 <- yBin == 0
+  # Number each pattern of three symbols from 0 to 7, leaving out patterns with missing values
+  pattern <- 4 * yBin[1:(N - 2)] + 2 * yBin[2:(N - 1)] + yBin[3:N]
+  ppp <- tabulate(pattern + 1, nbins = 8) / sum(!is.na(pattern))
 
-  r1 <- r1[1:(length(r1) - 1)]
-  r0 <- r0[1:(length(r0) - 1)]
-
-  r00 <- r0 & yBin[2:N] == 0
-  r01 <- r0 & yBin[2:N] == 1
-  r10 <- r1 & yBin[2:N] == 0
-  r11 <- r1 & yBin[2:N] == 1
-
-  r00 <- r00[1:(length(r00) - 1)]
-  r01 <- r01[1:(length(r01) - 1)]
-  r10 <- r10[1:(length(r10) - 1)]
-  r11 <- r11[1:(length(r11) - 1)]
-
-  r000 <- r00 & yBin[3:N] == 0
-  r001 <- r00 & yBin[3:N] == 1
-  r010 <- r01 & yBin[3:N] == 0
-  r011 <- r01 & yBin[3:N] == 1
-  r100 <- r10 & yBin[3:N] == 0
-  r101 <- r10 & yBin[3:N] == 1
-  r110 <- r11 & yBin[3:N] == 0
-  r111 <- r11 & yBin[3:N] == 1
-
-  out.ddd <- mean(r000)
-  out.ddu <- mean(r001)
-  out.dud <- mean(r010)
-  out.duu <- mean(r011)
-  out.udd <- mean(r100)
-  out.udu <- mean(r101)
-  out.uud <- mean(r110)
-  out.uuu <- mean(r111)
-  ppp <- c(
-    out.ddd,
-    out.ddu,
-    out.dud,
-    out.duu,
-    out.udd,
-    out.udu,
-    out.uud,
-    out.uuu
-  )
   out.hhh <- f_entropy(ppp)
   return(out.hhh)
 }
@@ -405,10 +366,7 @@ motiftwo_entro3 <- function(y) {
 #' @export
 
 binarize_mean <- function(y) {
-  y <- y - mean(y)
-  Y <- numeric(length(y))
-  Y[y > 0] <- 1
-  return(Y)
+  as.numeric(y > mean(y, na.rm = TRUE))
 }
 
 f_entropy <- function(x) {
