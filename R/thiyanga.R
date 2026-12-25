@@ -92,7 +92,7 @@ acf_features <- function(x) {
 pacf_features <- function(x) {
   m <- frequency(x)
   if (length(x) > 1) {
-    pacfx <- pacf(x, lag.max = max(5L, m), plot = FALSE)$acf
+    pacfx <- pacf(x, lag.max = max(5L, m), plot = FALSE, na.action = na.pass)$acf
   } else {
     pacfx <- NA
   }
@@ -107,7 +107,7 @@ pacf_features <- function(x) {
   # Sum of first 5 PACs of difference series squared
   if (length(x) > 6) {
     diff1_pacf_5 <- sum(
-      pacf(diff(x, differences = 1L), lag.max = 5L, plot = FALSE)$acf^2
+      pacf(diff(x, differences = 1L), lag.max = 5L, plot = FALSE, na.action = na.pass)$acf^2
     )
   } else {
     diff1_pacf_5 <- NA
@@ -116,7 +116,7 @@ pacf_features <- function(x) {
   # Sum of first 5 PACs of twice differenced series squared
   if (length(x) > 7) {
     diff2_pacf_5 <- sum(
-      pacf(diff(x, differences = 2L), lag.max = 5L, plot = FALSE)$acf^2
+      pacf(diff(x, differences = 2L), lag.max = 5L, plot = FALSE, na.action = na.pass)$acf^2
     )
   } else {
     diff2_pacf_5 <- NA
