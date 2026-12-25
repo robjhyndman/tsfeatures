@@ -18,3 +18,13 @@ if (require(testthat)) {
     expect_gt(z[4], 0.12)
   })
 }
+
+test_that("pacf_features() handles missing values", {
+  x <- USAccDeaths
+  x[10] <- NA
+  expect_equal(
+    pacf_features(x)[["x_pacf5"]],
+    sum(pacf(x, lag.max = 12, plot = FALSE, na.action = na.pass)$acf[1:5]^2)
+  )
+  expect_false(anyNA(pacf_features(x)))
+})
