@@ -87,12 +87,16 @@ acf_features <- function(x) {
 #' series and twice-differenced series.
 #' For seasonal data, the partial autocorrelation coefficient at the first seasonal
 #' lag is also returned.
+#'
+#' Missing values are omitted when estimating the autocorrelations. If this leads
+#' to a partial autocorrelation outside \eqn{[-1, 1]}, the estimates from that lag
+#' onwards are invalid, and any feature that uses them is returned as \code{NA}.
 #' @author Thiyanga Talagala
 #' @export
 pacf_features <- function(x) {
   m <- frequency(x)
   if (length(x) > 1) {
-    pacfx <- pacf(x, lag.max = max(5L, m), plot = FALSE, na.action = na.pass)$acf
+    pacfx <- valid_pacf(x, lag.max = max(5L, m))
   } else {
     pacfx <- NA
   }
@@ -106,18 +110,14 @@ pacf_features <- function(x) {
 
   # Sum of first 5 PACs of difference series squared
   if (length(x) > 6) {
-    diff1_pacf_5 <- sum(
-      pacf(diff(x, differences = 1L), lag.max = 5L, plot = FALSE, na.action = na.pass)$acf^2
-    )
+    diff1_pacf_5 <- sum(valid_pacf(diff(x, differences = 1L), lag.max = 5L)^2)
   } else {
     diff1_pacf_5 <- NA
   }
 
   # Sum of first 5 PACs of twice differenced series squared
   if (length(x) > 7) {
-    diff2_pacf_5 <- sum(
-      pacf(diff(x, differences = 2L), lag.max = 5L, plot = FALSE, na.action = na.pass)$acf^2
-    )
+    diff2_pacf_5 <- sum(valid_pacf(diff(x, differences = 2L), lag.max = 5L)^2)
   } else {
     diff2_pacf_5 <- NA
   }
@@ -131,6 +131,15 @@ pacf_features <- function(x) {
     output <- c(output, seas_pacf = pacfx[m])
   }
   return(output)
+}
+
+# With missing values, the estimated autocorrelations may not be positive
+# semi-definite, giving partial autocorrelations outside [-1, 1].
+# Everything from the first such lag onwards is invalid, so is set to NA.
+valid_pacf <- function(x, lag.max) {
+  pacfx <- pacf(x, lag.max = lag.max, plot = FALSE, na.action = na.pass)$acf
+  pacfx[cumsum(abs(pacfx) > 1) > 0] <- NA
+  pacfx
 }
 
 #' Parameter estimates of Holt's linear trend method

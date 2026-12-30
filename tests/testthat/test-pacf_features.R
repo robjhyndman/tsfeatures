@@ -28,3 +28,11 @@ test_that("pacf_features() handles missing values", {
   )
   expect_false(anyNA(pacf_features(x)))
 })
+
+test_that("pacf_features() returns NA when missing values give invalid partial autocorrelations", {
+  # The partial autocorrelation at lag 5 is -2.43
+  x <- ts(c(8, 3, NA, 7, 3, 6, 5, 3, 8, 6, NA, 8, 1, NA), frequency = 4)
+  z <- pacf_features(x)
+  expect_identical(z[["x_pacf5"]], NA_real_)
+  expect_equal(z[["seas_pacf"]], -0.7856, tolerance = 1e-4)
+})
