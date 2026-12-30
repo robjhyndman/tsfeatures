@@ -2,6 +2,15 @@
 
 ## tsfeatures (development version)
 
+- [`motiftwo_entro3()`](http://pkg.robjhyndman.com/tsfeatures/reference/motiftwo_entro3.md)
+  now handles missing values. Previously it returned 0 for any series
+  with missing values ([@CustomBooch](https://github.com/CustomBooch),
+  [\#60](https://github.com/robjhyndman/tsfeatures/issues/60)).
+- [`binarize_mean()`](http://pkg.robjhyndman.com/tsfeatures/reference/binarize_mean.md)
+  now ignores missing values when computing the mean, and returns `NA`
+  for them. Previously it returned all zeros for any series with missing
+  values ([@CustomBooch](https://github.com/CustomBooch),
+  [\#60](https://github.com/robjhyndman/tsfeatures/issues/60)).
 - [`yahoo_data()`](http://pkg.robjhyndman.com/tsfeatures/reference/yahoo_data.md)
   now fails gracefully (returning `NULL` with a message) if the data
   cannot be downloaded.
