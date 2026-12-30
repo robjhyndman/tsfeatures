@@ -346,6 +346,9 @@ motiftwo_entro3 <- function(y) {
   if (N < 5) {
     warning("Time series too short")
   }
+  if (N < 3) {
+    return(NA_real_)
+  }
 
   # Number each pattern of three symbols from 0 to 7, leaving out patterns with missing values
   pattern <- 4 * yBin[1:(N - 2)] + 2 * yBin[2:(N - 1)] + yBin[3:N]

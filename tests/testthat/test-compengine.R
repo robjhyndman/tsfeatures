@@ -43,3 +43,9 @@ test_that("motiftwo_entro3() uses the complete patterns of a series with missing
   b[5] <- NA
   expect_equal(motiftwo_entro3(y), entropy(b))
 })
+
+test_that("motiftwo_entro3() returns NA for series with fewer than three observations", {
+  expect_warning(z1 <- motiftwo_entro3(1), "too short")
+  expect_warning(z2 <- motiftwo_entro3(c(1, 2)), "too short")
+  expect_identical(c(z1, z2), c(NA_real_, NA_real_))
+})
