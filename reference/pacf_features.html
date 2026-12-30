@@ -61,6 +61,9 @@ partial autocorrelation coefficients of the original series, first differenced
 series and twice-differenced series.
 For seasonal data, the partial autocorrelation coefficient at the first seasonal
 lag is also returned.</p>
+<p>Missing values are omitted when estimating the autocorrelations. If this leads
+to a partial autocorrelation outside \([-1, 1]\), the estimates from that lag
+onwards are invalid, and any feature that uses them is returned as <code>NA</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

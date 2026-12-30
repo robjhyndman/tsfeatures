@@ -2,6 +2,11 @@
 
 ## tsfeatures (development version)
 
+- [`pacf_features()`](http://pkg.robjhyndman.com/tsfeatures/reference/pacf_features.md)
+  now handles missing values, returning `NA` for any feature that
+  depends on an invalid partial autocorrelation. Previously it gave an
+  error ([@CustomBooch](https://github.com/CustomBooch),
+  [\#61](https://github.com/robjhyndman/tsfeatures/issues/61)).
 - [`motiftwo_entro3()`](http://pkg.robjhyndman.com/tsfeatures/reference/motiftwo_entro3.md)
   now handles missing values. Previously it returned 0 for any series
   with missing values ([@CustomBooch](https://github.com/CustomBooch),
