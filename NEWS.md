@@ -1,6 +1,7 @@
 # tsfeatures (development version)
 
 * `motiftwo_entro3()` now handles missing values. Previously it returned 0 for any series with missing values.
+* `binarize_mean()` now ignores missing values when computing the mean, and returns `NA` for them. Previously it returned all zeros for any series with missing values.
 * `yahoo_data()` now fails gracefully (returning `NULL` with a message) if the data cannot be downloaded.
 
 # tsfeatures 1.1.1
