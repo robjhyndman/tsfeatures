@@ -368,7 +368,7 @@ max_var_shift(AirPassengers)
 #>           2342            117
 max_kl_shift(AirPassengers)
 #>  max_kl_shift time_kl_shift 
-#>         0.121       132.000
+#>         0.121       122.000
 ```
 
 #### nonlinearity

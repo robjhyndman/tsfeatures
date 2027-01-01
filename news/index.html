@@ -36,6 +36,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tsfeatures-development-version">tsfeatures (development version)<a class="anchor" aria-label="anchor" href="#tsfeatures-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/max_level_shift.html">max_kl_shift()</a></code> now returns the correct <code>time_kl_shift</code>. Previously it was <code>width</code> - 2 too late (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/62" class="external-link">#62</a>).</li>
+<li>
+<code><a href="../reference/max_level_shift.html">max_kl_shift()</a></code> now computes incomplete windows at the start of the series from the available observations, consistent with <code>feasts::shift_kl_max()</code>. This can change both <code>max_kl_shift</code> and <code>time_kl_shift</code>. Use <code>partial = FALSE</code> to omit these windows.</li>
+<li>
 <code><a href="../reference/pacf_features.html">pacf_features()</a></code> now handles missing values, returning <code>NA</code> for any feature that depends on an invalid partial autocorrelation. Previously it gave an error (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/61" class="external-link">#61</a>).</li>
 <li>
 <code><a href="../reference/motiftwo_entro3.html">motiftwo_entro3()</a></code> now handles missing values. Previously it returned 0 for any series with missing values (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/60" class="external-link">#60</a>).</li>

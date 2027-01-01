@@ -13,7 +13,11 @@ max_level_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
 
 max_var_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
 
-max_kl_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
+max_kl_shift(
+  x,
+  width = ifelse(frequency(x) > 1, frequency(x), 10),
+  partial = TRUE
+)
 ```
 
 ## Arguments
@@ -25,6 +29,11 @@ max_kl_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
 - width:
 
   size of sliding window
+
+- partial:
+
+  if `TRUE`, the incomplete windows at the start of the series are also
+  used, computed from the observations available.
 
 ## Value
 

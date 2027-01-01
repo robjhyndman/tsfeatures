@@ -2,6 +2,16 @@
 
 ## tsfeatures (development version)
 
+- [`max_kl_shift()`](http://pkg.robjhyndman.com/tsfeatures/reference/max_level_shift.md)
+  now returns the correct `time_kl_shift`. Previously it was `width` - 2
+  too late
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#62](https://github.com/robjhyndman/tsfeatures/issues/62)).
+- [`max_kl_shift()`](http://pkg.robjhyndman.com/tsfeatures/reference/max_level_shift.md)
+  now computes incomplete windows at the start of the series from the
+  available observations, consistent with `feasts::shift_kl_max()`. This
+  can change both `max_kl_shift` and `time_kl_shift`. Use
+  `partial = FALSE` to omit these windows.
 - [`pacf_features()`](http://pkg.robjhyndman.com/tsfeatures/reference/pacf_features.md)
   now handles missing values, returning `NA` for any feature that
   depends on an invalid partial autocorrelation. Previously it gave an
