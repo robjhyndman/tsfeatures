@@ -156,8 +156,9 @@ max_kl_shift <- function(
   ) # by column
   # lo <- seq(1, lastrep - width + 1)
   # hi <- seq(width + 1, lastrep)
-  lo <- seq(1, lenx - width + 1)
-  hi <- seq(width + 1, lenx)
+  # The first full window ends at width
+  lo <- seq(width, lenx - width)
+  hi <- seq(2 * width, lenx)
   seqidx <- min(length(lo), length(hi))
   kl <- sapply(1:seqidx, function(i) {
     sum(
@@ -172,7 +173,7 @@ max_kl_shift <- function(
     diffkl <- 0
     maxidx <- NA_real_
   } else {
-    maxidx <- which.max(diffkl) + width - 1L
+    maxidx <- which.max(diffkl) + width
   }
   return(c(max_kl_shift = max(diffkl, na.rm = TRUE), time_kl_shift = maxidx))
 }
