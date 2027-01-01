@@ -58,6 +58,8 @@ stability <- function(x, width = ifelse(frequency(x) > 1, frequency(x), 10)) {
 #' Computes the largest level shift and largest variance shift in sliding mean calculations
 #' @param x a univariate time series
 #' @param width size of sliding window
+#' @param partial if \code{TRUE}, the incomplete windows at the start of the series are
+#' also used, computed from the observations available.
 #' @return A vector of 2 values: the size of the shift, and the time index of the shift.
 #' @author Earo Wang and Rob J Hyndman
 #' @export
@@ -123,7 +125,8 @@ max_var_shift <- function(
 
 max_kl_shift <- function(
   x,
-  width = ifelse(frequency(x) > 1, frequency(x), 10)
+  width = ifelse(frequency(x) > 1, frequency(x), 10),
+  partial = TRUE
 ) {
   gw <- 100 # grid width
   xgrid <- seq(min(x, na.rm = TRUE), max(x, na.rm = TRUE), length = gw)
@@ -147,23 +150,20 @@ max_kl_shift <- function(
     dens.mat[i, ] <- dnorm(xgrid, mean = x[i], sd = bw)
   }
   dens.mat <- pmax(dens.mat, dnorm(38))
+  # Right-aligned windows by column. Padding with NA gives partial windows at the start
   rmean <- RcppRoll::roll_mean(
-    dens.mat,
+    rbind(matrix(NA_real_, nrow = width - 1, ncol = gw), dens.mat),
     n = width,
-    na.rm = TRUE,
-    fill = NA,
-    align = "right"
-  ) # by column
+    na.rm = TRUE
+  )
   # lo <- seq(1, lastrep - width + 1)
   # hi <- seq(width + 1, lastrep)
   # The first full window ends at width
-  lo <- seq(width, lenx - width)
-  hi <- seq(2 * width, lenx)
-  seqidx <- min(length(lo), length(hi))
-  kl <- sapply(1:seqidx, function(i) {
+  lo <- seq(if (partial) 1 else width, lenx - width)
+  kl <- sapply(lo, function(i) {
     sum(
-      rmean[lo[i], ] *
-        (log(rmean[lo[i], ]) - log(rmean[hi[i], ])) *
+      rmean[i, ] *
+        (log(rmean[i, ]) - log(rmean[i + width, ])) *
         grid,
       na.rm = TRUE
     )
@@ -173,7 +173,7 @@ max_kl_shift <- function(
     diffkl <- 0
     maxidx <- NA_real_
   } else {
-    maxidx <- which.max(diffkl) + width
+    maxidx <- lo[which.max(diffkl) + 1L]
   }
   return(c(max_kl_shift = max(diffkl, na.rm = TRUE), time_kl_shift = maxidx))
 }

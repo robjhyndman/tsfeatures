@@ -1,6 +1,7 @@
 # tsfeatures (development version)
 
-* `max_kl_shift()` now returns the correct `time_kl_shift`. Previously it was `width` - 2 too late. Windows that are not yet full are no longer compared.
+* `max_kl_shift()` now returns the correct `time_kl_shift`. Previously it was `width` - 2 too late (@SpiliosDimakopoulos, #62).
+* `max_kl_shift()` now computes incomplete windows at the start of the series from the available observations, consistent with `feasts::shift_kl_max()`. This can change both `max_kl_shift` and `time_kl_shift`. Use `partial = FALSE` to omit these windows.
 * `pacf_features()` now handles missing values, returning `NA` for any feature that depends on an invalid partial autocorrelation. Previously it gave an error (@CustomBooch, #61).
 * `motiftwo_entro3()` now handles missing values. Previously it returned 0 for any series with missing values (@CustomBooch, #60).
 * `binarize_mean()` now ignores missing values when computing the mean, and returns `NA` for them. Previously it returned all zeros for any series with missing values (@CustomBooch, #60).
