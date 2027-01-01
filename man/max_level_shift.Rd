@@ -10,12 +10,19 @@ max_level_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
 
 max_var_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
 
-max_kl_shift(x, width = ifelse(frequency(x) > 1, frequency(x), 10))
+max_kl_shift(
+  x,
+  width = ifelse(frequency(x) > 1, frequency(x), 10),
+  partial = TRUE
+)
 }
 \arguments{
 \item{x}{a univariate time series}
 
 \item{width}{size of sliding window}
+
+\item{partial}{if \code{TRUE}, the incomplete windows at the start of the series are
+also used, computed from the observations available.}
 }
 \value{
 A vector of 2 values: the size of the shift, and the time index of the shift.
