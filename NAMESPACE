@@ -84,4 +84,4 @@ importFrom(stats,
   tsp,
   var
 )
-useDynLib(tsfeatures)
+useDynLib(tsfeatures, .registration = TRUE)
