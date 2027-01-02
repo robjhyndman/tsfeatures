@@ -1,4 +1,4 @@
-url: http://pkg.robjhyndman.com/tsfeatures
+url: https://pkg.robjhyndman.com/tsfeatures
 
 template:
   bootstrap: 5
@@ -17,7 +17,7 @@ authors:
   Yanfei Kang:
     href: https://yanfei.site/
   Thiyanga Talagala:
-    href: https://thiyanga.netlify.com/
+    href: https://thiyanga.netlify.app/
   Earo Wang:
     href: https://earo.me
   Yangzhuoran Yang:

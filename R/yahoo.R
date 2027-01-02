@@ -11,7 +11,7 @@
 #' @author Rob Hyndman, Earo Wang, Nikolay Laptev, Mitchell O'Hara-Wild
 #' @references
 #' Hyndman, R.J., Wang, E., Laptev, N. (2015) Large-scale unusual time series detection.
-#' In: \emph{Proceedings of the IEEE International Conference on Data Mining}. Atlantic City, NJ, USA. 14–17 November 2015.
+#' In: \emph{Proceedings of the IEEE International Conference on Data Mining Workshop (ICDMW)}, pp. 1616–1619. Atlantic City, NJ, USA. 14–17 November 2015.
 #' \url{https://robjhyndman.com/publications/icdm2015/}
 #' @examples
 #' yahoo <- yahoo_data()

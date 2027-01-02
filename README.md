@@ -1,15 +1,15 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# tsfeatures <img src="man/figures/tsfeatures-hex.png" align="right" width = 150 />
+# tsfeatures <img src="man/figures/tsfeatures-hex.png" align="right" width="150" />
 
 <!-- badges: start -->
 
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/tsfeatures)](https://cran.r-project.org/package=tsfeatures)
-[![Downloads](http://cranlogs.r-pkg.org/badges/tsfeatures)](https://cran.r-project.org/package=tsfeatures)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/tsfeatures)](https://cran.r-project.org/package=tsfeatures)
+[![Downloads](https://cranlogs.r-pkg.org/badges/tsfeatures)](https://cran.r-project.org/package=tsfeatures)
 [![Licence](https://img.shields.io/badge/licence-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-[![R build
-status](https://github.com/robjhyndman/tsfeatures/workflows/R-CMD-check/badge.svg)](https://github.com/robjhyndman/tsfeatures/actions)
+[![R-CMD-check](https://github.com/robjhyndman/tsfeatures/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/robjhyndman/tsfeatures/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 The R package *tsfeatures* provides methods for extracting various
@@ -17,19 +17,19 @@ features from time series data.
 
 ## Installation
 
-You can install the **stable** version on [R
-CRAN](https://cran.r-project.org/package=tsfeatures).
+You can install the **stable** version from
+[CRAN](https://cran.r-project.org/package=tsfeatures).
 
 ``` r
-install.packages('tsfeatures', dependencies = TRUE)
+install.packages("tsfeatures")
 ```
 
 You can install the **development** version from
-[Github](https://github.com/robjhyndman/tsfeatures) with:
+[GitHub](https://github.com/robjhyndman/tsfeatures) with:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("robjhyndman/tsfeatures")
+# install.packages("pak")
+pak::pak("robjhyndman/tsfeatures")
 ```
 
 ## Usage

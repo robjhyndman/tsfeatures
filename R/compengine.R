@@ -472,7 +472,7 @@ localsimple_taures <- function(
 #' Modified from the Ben Fulcher's \code{EN_SampEn} which uses code from PhysioNet.
 #' The publicly-available PhysioNet Matlab code, sampenc (renamed here to
 #' RN_sampenc) is available from:
-#' http://www.physionet.org/physiotools/sampen/matlab/1.1/sampenc.m
+#' <https://physionet.org/files/sampen/1.0.0/matlab/1.1/sampenc.m>
 #'
 #' Embedding dimension is set to 5.
 #' The threshold is set to 0.3.
@@ -498,8 +498,8 @@ sampen_first <- function(y) {
 #' Second Sample Entropy from software package \code{hctsa}
 #'
 #' Modified from the Ben Fulcher version of original code sampenc.m from
-#' http://physionet.org/physiotools/sampen/
-#' http://www.physionet.org/physiotools/sampen/matlab/1.1/sampenc.m
+#' <https://physionet.org/content/sampen/1.0.0/>
+#' <https://physionet.org/files/sampen/1.0.0/matlab/1.1/sampenc.m>
 #' Code by DK Lake (dlake@virginia.edu), JR Moorman and Cao Hanqing.
 #'
 #' Accelerated implementation: the loops are in C++.
@@ -528,7 +528,6 @@ sampenc <- function(y, M = 6, r = 0.3) {
 #'
 #' @param y the input time series. Missing values will be removed.
 #' @return Standard deviation of the first derivative of the time series.
-#' @references cf. http://www.mathworks.de/matlabcentral/newsreader/view_thread/136539
 #' @references B.D. Fulcher and N.S. Jones. hctsa: A computational framework for automated time-series phenotyping using massive feature extraction. Cell Systems 5, 527 (2017).
 #' @references B.D. Fulcher, M.A. Little, N.S. Jones Highly comparative time-series analysis: the empirical structure of time series and their methods. J. Roy. Soc. Interface 10, 83 (2013).
 #' @author Yangzhuoran Yang
