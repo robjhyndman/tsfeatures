@@ -54,3 +54,8 @@ test_that("histogram_mode() averages the bins that share the highest count", {
   expect_equal(histogram_mode(c(1, 1, 2, 3, 3)), 2)
   expect_equal(histogram_mode(c(1, 1, 1, 2, 3, 3)), 1.1)
 })
+
+test_that("walker_propcross() counts the crossings after a missing value", {
+  expect_equal(walker_propcross(c(1, 2, -1, -2, 1, 3)), 2 / 5)
+  expect_equal(walker_propcross(c(1, NA, 2, -1, -2, NA, 1, 3)), 2 / 5)
+})

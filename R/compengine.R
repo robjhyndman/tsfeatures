@@ -384,6 +384,7 @@ f_entropy <- function(x) {
 #' time series at each point.
 #' The walker narrows the gap between its value and that
 #' of the time series by 10%.
+#' Missing values are skipped.
 #'
 #' Accelerated implementation: the sequential walker recurrence is computed in C++.
 #'
@@ -396,7 +397,8 @@ f_entropy <- function(x) {
 #'
 #'
 walker_propcross <- function(y) {
-  walker_propcross_cpp(as.numeric(y))
+  y <- as.numeric(y)
+  walker_propcross_cpp(y[!is.na(y)])
 }
 
 # pred --------------------------------------------------------------------

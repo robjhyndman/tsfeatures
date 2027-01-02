@@ -17,6 +17,7 @@ The hypothetical particle (or 'walker') moves in response to values of the
 time series at each point.
 The walker narrows the gap between its value and that
 of the time series by 10\%.
+Missing values are skipped.
 }
 \details{
 Accelerated implementation: the sequential walker recurrence is computed in C++.
