@@ -9,7 +9,7 @@ sampenc(y, M = 6, r = 0.3)
 \arguments{
 \item{y}{the input time series}
 
-\item{M}{embedding dimension}
+\item{M}{embedding dimension, at least 2}
 
 \item{r}{threshold}
 }

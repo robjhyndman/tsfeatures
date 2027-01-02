@@ -505,7 +505,7 @@ sampen_first <- function(y) {
 #' Accelerated implementation: the loops are in C++.
 #'
 #' @param y the input time series
-#' @param M embedding dimension
+#' @param M embedding dimension, at least 2
 #' @param r threshold
 #'
 #' @references cf. "Physiological time-series analysis using approximate entropy and sample
