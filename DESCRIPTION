@@ -36,9 +36,7 @@ Imports:
     stats,
     tibble,
     tseries,
-    urca,
-    future,
-    furrr
+    urca
 Suggests:
     testthat,
     knitr,
@@ -47,7 +45,9 @@ Suggests:
     tidyr,
     dplyr,
     Mcomp,
-    GGally
+    GGally,
+    future,
+    furrr
 License: GPL-3
 ByteCompile: true
 URL: https://pkg.robjhyndman.com/tsfeatures/, https://github.com/robjhyndman/tsfeatures

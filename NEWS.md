@@ -8,6 +8,7 @@
 * `binarize_mean()` now ignores missing values when computing the mean, and returns `NA` for them. Previously it returned all zeros for any series with missing values (@CustomBooch, #60).
 * `walker_propcross()` now skips missing values. Previously it counted no crossings after the first missing value. This also changes `walker_propcross` in `compengine()` (@SpiliosDimakopoulos, #64).
 * `yahoo_data()` now fails gracefully (returning `NULL` with a message) if the data cannot be downloaded.
+* The future and furrr packages are now suggested rather than imported. They are only needed for `tsfeatures()` with `parallel = TRUE`.
 
 # tsfeatures 1.1.1
 
