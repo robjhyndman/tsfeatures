@@ -15,8 +15,8 @@ sampenc(y, M = 6, r = 0.3)
 }
 \description{
 Modified from the Ben Fulcher version of original code sampenc.m from
-http://physionet.org/physiotools/sampen/
-http://www.physionet.org/physiotools/sampen/matlab/1.1/sampenc.m
+\url{https://physionet.org/content/sampen/1.0.0/}
+\url{https://physionet.org/files/sampen/1.0.0/matlab/1.1/sampenc.m}
 Code by DK Lake (dlake@virginia.edu), JR Moorman and Cao Hanqing.
 }
 \details{

@@ -13,7 +13,7 @@ sampen_first(y)
 Modified from the Ben Fulcher's \code{EN_SampEn} which uses code from PhysioNet.
 The publicly-available PhysioNet Matlab code, sampenc (renamed here to
 RN_sampenc) is available from:
-http://www.physionet.org/physiotools/sampen/matlab/1.1/sampenc.m
+\url{https://physionet.org/files/sampen/1.0.0/matlab/1.1/sampenc.m}
 }
 \details{
 Embedding dimension is set to 5.
