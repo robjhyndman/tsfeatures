@@ -411,7 +411,7 @@ library(tidyr)
 library(forecast)
 library(ggplot2)
 
-M3data <- purrr::map(
+M3data <- lapply(
   Mcomp::M3,
   function(x) {
     tspx <- tsp(x$x)

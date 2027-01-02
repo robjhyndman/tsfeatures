@@ -48,10 +48,6 @@ export(zero_proportion)
 importFrom(Rcpp,sourceCpp)
 importFrom(forecast,mstl)
 importFrom(graphics,hist)
-importFrom(purrr,
-  map,
-  map_dbl
-)
 importFrom(stats,
   "tsp<-",
   Box.test,

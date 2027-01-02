@@ -34,7 +34,7 @@ are computed. Values larger than \code{trim_amount} in absolute value are set to
 \item{trim_amount}{Default level of trimming if \code{trim==TRUE}.}
 
 \item{parallel}{If TRUE, multiple cores (or multiple sessions) will be used. This only speeds things up
-when there are a large number of time series.}
+when there are a large number of time series. Requires the \code{future} and \code{future.apply} packages.}
 
 \item{multiprocess}{The function from the \code{future} package to use for parallel processing. Either
 \code{\link[future]{multisession}} or \code{\link[future]{multicore}}. The latter is preferred
