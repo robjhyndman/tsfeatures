@@ -37,17 +37,17 @@ The R package *tsfeatures* provides methods for extracting various features from
 
 ## Installation
 
-The **stable** version on R CRAN and can be installed in the usual way:
+The **stable** version is on CRAN and can be installed in the usual way:
 
 ```{r cran-installation, eval = FALSE}
 install.packages("tsfeatures")
 ```
 
-You can install the **development** version from [Github](https://github.com/robjhyndman/tsfeatures) with:
+You can install the **development** version from [GitHub](https://github.com/robjhyndman/tsfeatures) with:
 
 ```{r gh-installation, eval = FALSE}
-# install.packages("devtools")
-devtools::install_github("robjhyndman/tsfeatures")
+# install.packages("pak")
+pak::pak("robjhyndman/tsfeatures")
 ```
 
 ## Usage
