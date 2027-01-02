@@ -10,6 +10,6 @@
 
 ## usethis namespace: start
 ## usethis namespace: end
-#' @useDynLib tsfeatures
+#' @useDynLib tsfeatures, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
 NULL
