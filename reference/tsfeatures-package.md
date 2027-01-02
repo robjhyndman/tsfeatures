@@ -45,7 +45,15 @@ Authors:
 
 Other contributors:
 
+- Abby (GitHub: mgoo) \[contributor\]
+
 - Souhaib Ben Taieb \[contributor\]
+
+- Saurav Chakravorty \[contributor\]
+
+- Sumit Chaturvedi \[contributor\]
+
+- Spilios Dimakopoulos \[contributor\]
 
 - Cao Hanqing \[contributor\]
 
@@ -56,5 +64,9 @@ Other contributors:
 - Nikolay Laptev \[contributor\]
 
 - J R Moorman \[contributor\]
+
+- Maximilian Mücke \[contributor\]
+
+- Simon Müller \[contributor\]
 
 - Bohan Zhang \[contributor\]

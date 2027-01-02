@@ -21,7 +21,16 @@
 
 - **[Yangzhuoran Yang](https://yangzhuoranyang.com)**. Author.
 
+- **Abby**. Contributor.  
+  GitHub: mgoo
+
 - **Souhaib Ben Taieb**. Contributor.
+
+- **Saurav Chakravorty**. Contributor.
+
+- **Sumit Chaturvedi**. Contributor.
+
+- **Spilios Dimakopoulos**. Contributor.
 
 - **Cao Hanqing**. Contributor.
 
@@ -32,6 +41,10 @@
 - **Nikolay Laptev**. Contributor.
 
 - **J R Moorman**. Contributor.
+
+- **Maximilian Mücke**. Contributor.
+
+- **Simon Müller**. Contributor.
 
 - **Bohan Zhang**. Contributor.
 
