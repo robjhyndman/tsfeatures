@@ -622,7 +622,7 @@ histogram_mode <- function(y, numBins = 10) {
   # Compute bin centers from bin edges:
   # binCenters <- mean([binEdges(1:end-1) binEdges(2:end)])
   # Mean position of maximums (if multiple):
-  out <- mean(binCenters[which.max(histdata$counts)])
+  out <- mean(binCenters[histdata$counts == max(histdata$counts)])
   return(out)
 }
 
