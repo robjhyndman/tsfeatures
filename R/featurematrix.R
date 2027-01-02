@@ -78,11 +78,7 @@ tsfeatures <- function(
     # Check names
     if (is.null(names(flist[[i]][[1]]))) {
       if (length(flist[[i]][[1]]) != 1L) {
-        stop(paste(
-          "Function",
-          features[i],
-          "not returning named feature vector"
-        ))
+        stop("Function ", features[i], " not returning named feature vector")
       }
       flist[[i]] <- map(
         flist[[i]],
@@ -107,7 +103,7 @@ tsfeatures <- function(
   featurenames <- map(featurelist, names)
 
   fnames <- unique(unlist(featurenames))
-  if (any(featurenames == "")) {
+  if (!all(nzchar(fnames))) {
     stop("Some unnamed features")
   }
 
@@ -162,17 +158,17 @@ rename_duplicate_features <- function(fun_names, feat_list) {
       names_sec_fun <- names(feat_list[[j]][[1]])
       # look for at least one match in the names of the features
       if (Reduce("|", names_first_fun %in% names_sec_fun)) {
-        warning(paste(
+        warning(
           "Conflicting feature names in functions: ",
           fun_names[[i]],
           " and ",
           fun_names[[j]]
-        ))
-        names_first_fun <- paste(fun_names[[i]], "_", names_first_fun, sep = "")
+        )
+        names_first_fun <- paste0(fun_names[[i]], "_", names_first_fun)
         for (idx in seq_along(feat_list[[i]])) {
           names(feat_list[[i]][[idx]]) <- names_first_fun
         }
-        names_sec_fun <- paste(fun_names[[j]], "_", names_sec_fun, sep = "")
+        names_sec_fun <- paste0(fun_names[[j]], "_", names_sec_fun)
         for (idx in seq_along(feat_list[[j]])) {
           names(feat_list[[j]][[idx]]) <- names_sec_fun
         }
