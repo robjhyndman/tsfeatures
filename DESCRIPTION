@@ -52,7 +52,7 @@ License: GPL-3
 ByteCompile: true
 URL: https://pkg.robjhyndman.com/tsfeatures/, https://github.com/robjhyndman/tsfeatures
 BugReports: https://github.com/robjhyndman/tsfeatures/issues
-Roxygen: list(markdown = TRUE, roclets=c('rd', 'collate', 'namespace'))
 VignetteBuilder: knitr
 Encoding: UTF-8
+Config/roxygen2/markdown: TRUE
 Config/roxygen2/version: 8.1.2
