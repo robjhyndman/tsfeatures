@@ -13,7 +13,7 @@
 #' are computed. Values larger than \code{trim_amount} in absolute value are set to \code{NA}.
 #' @param trim_amount Default level of trimming if \code{trim==TRUE}.
 #' @param parallel If TRUE, multiple cores (or multiple sessions) will be used. This only speeds things up
-#' when there are a large number of time series.
+#' when there are a large number of time series. Requires the \code{future} and \code{furrr} packages.
 #' @param multiprocess The function from the \code{future} package to use for parallel processing. Either
 #' \code{\link[future]{multisession}} or \code{\link[future]{multicore}}. The latter is preferred
 #' for Linux and MacOS.
@@ -37,6 +37,15 @@ tsfeatures <- function(
   na.action = na.pass,
   ...
 ) {
+  if (
+    parallel &&
+      !(requireNamespace("future", quietly = TRUE) &&
+        requireNamespace("furrr", quietly = TRUE))
+  ) {
+    stop(
+      "Packages `future` and `furrr` must be installed to use `parallel = TRUE`."
+    )
+  }
   if (!is.list(tslist)) {
     tslist <- as.list(as.ts(tslist))
   } else {
