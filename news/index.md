@@ -33,6 +33,12 @@
   for them. Previously it returned all zeros for any series with missing
   values ([@CustomBooch](https://github.com/CustomBooch),
   [\#60](https://github.com/robjhyndman/tsfeatures/issues/60)).
+- [`walker_propcross()`](http://pkg.robjhyndman.com/tsfeatures/reference/walker_propcross.md)
+  now skips missing values. Previously it counted no crossings after the
+  first missing value. This also changes `walker_propcross` in
+  [`compengine()`](http://pkg.robjhyndman.com/tsfeatures/reference/compengine.md)
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#64](https://github.com/robjhyndman/tsfeatures/issues/64)).
 - [`yahoo_data()`](http://pkg.robjhyndman.com/tsfeatures/reference/yahoo_data.md)
   now fails gracefully (returning `NULL` with a message) if the data
   cannot be downloaded.

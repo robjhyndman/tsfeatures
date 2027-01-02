@@ -48,6 +48,8 @@
 <li>
 <code><a href="../reference/binarize_mean.html">binarize_mean()</a></code> now ignores missing values when computing the mean, and returns <code>NA</code> for them. Previously it returned all zeros for any series with missing values (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/60" class="external-link">#60</a>).</li>
 <li>
+<code><a href="../reference/walker_propcross.html">walker_propcross()</a></code> now skips missing values. Previously it counted no crossings after the first missing value. This also changes <code>walker_propcross</code> in <code><a href="../reference/compengine.html">compengine()</a></code> (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/64" class="external-link">#64</a>).</li>
+<li>
 <code><a href="../reference/yahoo_data.html">yahoo_data()</a></code> now fails gracefully (returning <code>NULL</code> with a message) if the data cannot be downloaded.</li>
 </ul></div>
     <div class="section level2">
