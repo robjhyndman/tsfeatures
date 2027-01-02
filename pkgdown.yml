@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   tsfeatures: tsfeatures.html
-last_built: 2027-01-01T23:24Z
+last_built: 2027-01-02T02:23Z
 urls:
   reference: http://pkg.robjhyndman.com/tsfeatures/reference
   article: http://pkg.robjhyndman.com/tsfeatures/articles

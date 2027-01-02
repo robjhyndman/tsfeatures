@@ -179,7 +179,7 @@ knitr::kable(comp)
 | std1st_der                     |    33.7543 |
 | spreadrandomlocal_meantaul_50  |    13.8800 |
 | spreadrandomlocal_meantaul_ac2 |    38.8900 |
-| histogram_mode_10              |   125.0000 |
+| histogram_mode_10              |   150.0000 |
 | outlierinclude_mdrmd           |     0.4167 |
 | fluctanal_prop_r1              |     0.7692 |
 
@@ -205,7 +205,7 @@ The scaling feature set from `hctsa`.
 
 dist_features(AirPassengers)
 #>    histogram_mode_10 outlierinclude_mdrmd 
-#>             125.0000               0.4167
+#>             150.0000               0.4167
 ```
 
 - `histogram_mode` measures the mode of the data vector using histograms

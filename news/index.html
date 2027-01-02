@@ -36,6 +36,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tsfeatures-development-version">tsfeatures (development version)<a class="anchor" aria-label="anchor" href="#tsfeatures-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/histogram_mode.html">histogram_mode()</a></code> now averages the bin centres when several bins share the highest count. Previously it returned the first one. This also changes <code>histogram_mode_10</code> in <code><a href="../reference/compengine.html">compengine()</a></code> (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/63" class="external-link">#63</a>).</li>
+<li>
 <code><a href="../reference/max_level_shift.html">max_kl_shift()</a></code> now returns the correct <code>time_kl_shift</code>. Previously it was <code>width</code> - 2 too late (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/tsfeatures/issues/62" class="external-link">#62</a>).</li>
 <li>
 <code><a href="../reference/max_level_shift.html">max_kl_shift()</a></code> now computes incomplete windows at the start of the series from the available observations, consistent with <code>feasts::shift_kl_max()</code>. This can change both <code>max_kl_shift</code> and <code>time_kl_shift</code>. Use <code>partial = FALSE</code> to omit these windows.</li>

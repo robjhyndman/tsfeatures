@@ -2,6 +2,13 @@
 
 ## tsfeatures (development version)
 
+- [`histogram_mode()`](http://pkg.robjhyndman.com/tsfeatures/reference/histogram_mode.md)
+  now averages the bin centres when several bins share the highest
+  count. Previously it returned the first one. This also changes
+  `histogram_mode_10` in
+  [`compengine()`](http://pkg.robjhyndman.com/tsfeatures/reference/compengine.md)
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#63](https://github.com/robjhyndman/tsfeatures/issues/63)).
 - [`max_kl_shift()`](http://pkg.robjhyndman.com/tsfeatures/reference/max_level_shift.md)
   now returns the correct `time_kl_shift`. Previously it was `width` - 2
   too late
