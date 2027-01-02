@@ -50,6 +50,11 @@ test_that("motiftwo_entro3() returns NA for series with fewer than three observa
   expect_identical(c(z1, z2), c(NA_real_, NA_real_))
 })
 
+test_that("sampenc() needs an embedding dimension of at least 2", {
+  expect_error(sampenc(WWWusage, M = 1), "at least 2")
+  expect_equal(sampenc(WWWusage, M = 2), sampenc(WWWusage, M = 6))
+})
+
 test_that("histogram_mode() averages the bins that share the highest count", {
   expect_equal(histogram_mode(c(1, 1, 2, 3, 3)), 2)
   expect_equal(histogram_mode(c(1, 1, 1, 2, 3, 3)), 1.1)

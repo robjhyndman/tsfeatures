@@ -74,6 +74,8 @@ int firstzero_ac_cpp(NumericVector y) {
 // @param r threshold
 // [[Rcpp::export]]
 double sampenc_cpp(NumericVector y, int M = 6, double r = 0.3) {
+  if (M < 2)
+    stop("`M` must be at least 2");
   int N = y.size();
   std::vector<double> lastrun(N, 0.0), run(N, 0.0);
   std::vector<double> A(M, 0.0), B(M, 0.0);
