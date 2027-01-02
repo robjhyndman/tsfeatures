@@ -1,6 +1,6 @@
 # tsfeatures (development version)
 
-* `histogram_mode()` now averages the bin centres when several bins share the highest count. Previously it returned the first one.
+* `histogram_mode()` now averages the bin centres when several bins share the highest count. Previously it returned the first one. This also changes `histogram_mode_10` in `compengine()` (@SpiliosDimakopoulos, #63).
 * `max_kl_shift()` now returns the correct `time_kl_shift`. Previously it was `width` - 2 too late (@SpiliosDimakopoulos, #62).
 * `max_kl_shift()` now computes incomplete windows at the start of the series from the available observations, consistent with `feasts::shift_kl_max()`. This can change both `max_kl_shift` and `time_kl_shift`. Use `partial = FALSE` to omit these windows.
 * `pacf_features()` now handles missing values, returning `NA` for any feature that depends on an invalid partial autocorrelation. Previously it gave an error (@CustomBooch, #61).
