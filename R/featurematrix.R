@@ -13,7 +13,7 @@
 #' are computed. Values larger than \code{trim_amount} in absolute value are set to \code{NA}.
 #' @param trim_amount Default level of trimming if \code{trim==TRUE}.
 #' @param parallel If TRUE, multiple cores (or multiple sessions) will be used. This only speeds things up
-#' when there are a large number of time series. Requires the \code{future} and \code{furrr} packages.
+#' when there are a large number of time series. Requires the \code{future} and \code{future.apply} packages.
 #' @param multiprocess The function from the \code{future} package to use for parallel processing. Either
 #' \code{\link[future]{multisession}} or \code{\link[future]{multicore}}. The latter is preferred
 #' for Linux and MacOS.
@@ -40,31 +40,31 @@ tsfeatures <- function(
   if (
     parallel &&
       !(requireNamespace("future", quietly = TRUE) &&
-        requireNamespace("furrr", quietly = TRUE))
+        requireNamespace("future.apply", quietly = TRUE))
   ) {
     stop(
-      "Packages `future` and `furrr` must be installed to use `parallel = TRUE`."
+      "Packages `future` and `future.apply` must be installed to use `parallel = TRUE`."
     )
   }
   if (!is.list(tslist)) {
     tslist <- as.list(as.ts(tslist))
   } else {
-    tslist <- map(tslist, as.ts)
+    tslist <- lapply(tslist, as.ts)
   }
-  if (scale && any(map_dbl(tslist, var, na.rm = TRUE) == 0)) {
+  if (scale && any(vapply(tslist, var, numeric(1), na.rm = TRUE) == 0)) {
     warning(
       "Some series are constant and cannot be scaled, so scaling has been disabled (`scale = FALSE`)."
     )
     scale <- FALSE
   }
   if (scale) {
-    tslist <- map(tslist, scalets)
+    tslist <- lapply(tslist, scalets)
   }
   if (trim) {
-    tslist <- map(tslist, trimts, trim = trim_amount)
+    tslist <- lapply(tslist, trimts, trim = trim_amount)
   }
   # Interpolate for missing values
-  tslist <- map(tslist, function(x) {
+  tslist <- lapply(tslist, function(x) {
     y <- na.action(x)
     attributes(y) <- attributes(x)
     x <- y
@@ -79,9 +79,14 @@ tsfeatures <- function(
   }
   for (i in seq_along(features)) {
     if (parallel) {
-      flist[[i]] <- furrr::future_map(tslist, func[[i]], ...)
+      flist[[i]] <- future.apply::future_lapply(
+        tslist,
+        func[[i]],
+        ...,
+        future.seed = TRUE
+      )
     } else {
-      flist[[i]] <- map(tslist, func[[i]], ...)
+      flist[[i]] <- lapply(tslist, func[[i]], ...)
     }
 
     # Check names
@@ -93,7 +98,7 @@ tsfeatures <- function(
           "not returning named feature vector"
         ))
       }
-      flist[[i]] <- map(
+      flist[[i]] <- lapply(
         flist[[i]],
         function(x) {
           names(x) <- features[i]
@@ -109,11 +114,11 @@ tsfeatures <- function(
   # Unpack features into a list of numeric vectors
   featurelist <- list()
   for (i in seq_along(tslist)) {
-    featurelist[[i]] <- unlist(map(flist, function(u) u[[i]]))
+    featurelist[[i]] <- unlist(lapply(flist, function(u) u[[i]]))
   }
 
   # Find feature names
-  featurenames <- map(featurelist, names)
+  featurenames <- lapply(featurelist, names)
 
   fnames <- unique(unlist(featurenames))
   if (any(featurenames == "")) {

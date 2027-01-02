@@ -12,7 +12,7 @@
 as.list.mts <- function(x, ...) {
   tspx <- tsp(x)
   listx <- as.list(as.data.frame(x))
-  listx <- purrr::map(
+  listx <- lapply(
     listx,
     function(u) {
       u <- as.ts(u)

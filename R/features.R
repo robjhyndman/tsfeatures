@@ -16,9 +16,13 @@ lumpiness <- function(x, width = ifelse(frequency(x) > 1, frequency(x), 10)) {
   lo <- seq(1, nr, by = width)
   up <- seq(width, nr + width, by = width)
   nsegs <- nr / width
-  varx <- map_dbl(seq_len(nsegs), function(idx) {
-    var(x[lo[idx]:up[idx]], na.rm = TRUE)
-  })
+  varx <- vapply(
+    seq_len(nsegs),
+    function(idx) {
+      var(x[lo[idx]:up[idx]], na.rm = TRUE)
+    },
+    numeric(1)
+  )
   if (length(x) < 2 * width) {
     lumpiness <- 0
   } else {
@@ -36,9 +40,13 @@ stability <- function(x, width = ifelse(frequency(x) > 1, frequency(x), 10)) {
   lo <- seq(1, nr, by = width)
   up <- seq(width, nr + width, by = width)
   nsegs <- nr / width
-  meanx <- map_dbl(seq_len(nsegs), function(idx) {
-    mean(x[lo[idx]:up[idx]], na.rm = TRUE)
-  })
+  meanx <- vapply(
+    seq_len(nsegs),
+    function(idx) {
+      mean(x[lo[idx]:up[idx]], na.rm = TRUE)
+    },
+    numeric(1)
+  )
   if (length(x) < 2 * width) {
     stability <- 0
   } else {

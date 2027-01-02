@@ -166,10 +166,12 @@ holt_parameters <- function(x) {
 #' @export
 hw_parameters <- function(x) {
   # parameter estimates of holt winters additive trend seasonal model
-  hw_fit <- purrr::possibly(
-    forecast::ets,
-    list(par = c(alpha = NA_real_, beta = NA_real_, gamma = NA_real_))
-  )(x, model = c("AAA"))
+  hw_fit <- tryCatch(
+    forecast::ets(x, model = c("AAA")),
+    error = function(e) {
+      list(par = c(alpha = NA_real_, beta = NA_real_, gamma = NA_real_))
+    }
+  )
   return(hw_fit$par[c("alpha", "beta", "gamma")])
 }
 # #' Autocorrelation coefficient at lag 1 of the residual
