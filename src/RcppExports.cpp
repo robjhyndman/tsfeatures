@@ -15,7 +15,6 @@ int firstzero_ac_cpp(NumericVector y);
 RcppExport SEXP _tsfeatures_firstzero_ac_cpp(SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     rcpp_result_gen = Rcpp::wrap(firstzero_ac_cpp(y));
     return rcpp_result_gen;
@@ -26,7 +25,6 @@ double sampenc_cpp(NumericVector y, int M, double r);
 RcppExport SEXP _tsfeatures_sampenc_cpp(SEXP ySEXP, SEXP MSEXP, SEXP rSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     Rcpp::traits::input_parameter< int >::type M(MSEXP);
     Rcpp::traits::input_parameter< double >::type r(rSEXP);
@@ -39,7 +37,6 @@ double sampen_first_cpp(NumericVector y);
 RcppExport SEXP _tsfeatures_sampen_first_cpp(SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     rcpp_result_gen = Rcpp::wrap(sampen_first_cpp(y));
     return rcpp_result_gen;
@@ -50,7 +47,6 @@ double walker_propcross_cpp(NumericVector y, double p);
 RcppExport SEXP _tsfeatures_walker_propcross_cpp(SEXP ySEXP, SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     Rcpp::traits::input_parameter< double >::type p(pSEXP);
     rcpp_result_gen = Rcpp::wrap(walker_propcross_cpp(y, p));
@@ -62,7 +58,6 @@ int localsimple_taures_cpp(NumericVector y, std::string forecastMeth, int trainL
 RcppExport SEXP _tsfeatures_localsimple_taures_cpp(SEXP ySEXP, SEXP forecastMethSEXP, SEXP trainLengthSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     Rcpp::traits::input_parameter< std::string >::type forecastMeth(forecastMethSEXP);
     Rcpp::traits::input_parameter< int >::type trainLength(trainLengthSEXP);
@@ -75,7 +70,6 @@ double fluctanal_prop_r1_cpp(NumericVector x);
 RcppExport SEXP _tsfeatures_fluctanal_prop_r1_cpp(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type x(xSEXP);
     rcpp_result_gen = Rcpp::wrap(fluctanal_prop_r1_cpp(x));
     return rcpp_result_gen;
@@ -86,7 +80,6 @@ double firstmin_ac_cpp(NumericVector y);
 RcppExport SEXP _tsfeatures_firstmin_ac_cpp(SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     rcpp_result_gen = Rcpp::wrap(firstmin_ac_cpp(y));
     return rcpp_result_gen;
@@ -97,7 +90,6 @@ double spreadrandomlocal_meantaul_cpp(NumericVector y, int l, IntegerVector star
 RcppExport SEXP _tsfeatures_spreadrandomlocal_meantaul_cpp(SEXP ySEXP, SEXP lSEXP, SEXP startsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
     Rcpp::traits::input_parameter< int >::type l(lSEXP);
     Rcpp::traits::input_parameter< IntegerVector >::type starts(startsSEXP);
