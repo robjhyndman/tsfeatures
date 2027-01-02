@@ -281,11 +281,15 @@ firstmin_ac <- function(
   if (missing(acfv) && !anyNA(x)) {
     return(firstmin_ac_cpp(as.numeric(x)))
   }
+  if (N < 2) {
+    warning("No minimum was found.")
+    return(NA_real_)
+  }
   # getting acf for all lags
   # possible delay when sample size is too big
   autoCorr <- numeric(N - 1)
   autoCorr[1:(N - 1)] <- acfv$acf[-1]
-  for (i in 1:length(autoCorr)) {
+  for (i in seq_along(autoCorr)) {
     if (is.na(autoCorr[i])) {
       warning("No minimum was found.")
       return(NA_real_)
@@ -447,12 +451,12 @@ localsimple_taures <- function(
 
   res <- numeric(length(evalr))
   if (forecastMeth == "mean") {
-    for (i in 1:length(evalr)) {
+    for (i in seq_along(evalr)) {
       res[i] <- mean(y[(evalr[i] - lp):(evalr[i] - 1)]) - y[evalr[i]]
     }
   }
   if (forecastMeth == "lfit") {
-    for (i in 1:length(evalr)) {
+    for (i in seq_along(evalr)) {
       # Fit linear
       a <- 1:lp
       b <- y[(evalr[i] - lp):(evalr[i] - 1)]
@@ -678,7 +682,7 @@ outlierinclude_mdrmd <- function(y, zscored = TRUE) {
 
   msDt <- numeric(length(thr))
   msDtp <- numeric(length(thr))
-  for (i in 1:length(thr)) {
+  for (i in seq_along(thr)) {
     th <- thr[i] # the threshold
     # Construct a time series consisting of inter-event intervals for parts
     # of the time serie exceeding the threshold, th

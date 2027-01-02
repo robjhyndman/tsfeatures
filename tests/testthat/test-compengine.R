@@ -59,3 +59,8 @@ test_that("walker_propcross() counts the crossings after a missing value", {
   expect_equal(walker_propcross(c(1, 2, -1, -2, 1, 3)), 2 / 5)
   expect_equal(walker_propcross(c(1, NA, 2, -1, -2, NA, 1, 3)), 2 / 5)
 })
+
+test_that("firstmin_ac() returns NA for a single missing value", {
+  expect_warning(z <- firstmin_ac(NA_real_), "No minimum")
+  expect_identical(z, NA_real_)
+})

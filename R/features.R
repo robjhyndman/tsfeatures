@@ -146,7 +146,7 @@ max_kl_shift <- function(
   #   dens.mat[i, ] <- dnorm(xgrid, mean = midpoints[i], sd = bw)
   # }
   dens.mat <- matrix(, nrow = lenx, ncol = gw)
-  for (i in 1L:lenx) {
+  for (i in seq_along(x)) {
     dens.mat[i, ] <- dnorm(xgrid, mean = x[i], sd = bw)
   }
   dens.mat <- pmax(dens.mat, dnorm(38))
@@ -160,14 +160,18 @@ max_kl_shift <- function(
   # hi <- seq(width + 1, lastrep)
   # The first full window ends at width
   lo <- seq(if (partial) 1 else width, lenx - width)
-  kl <- sapply(lo, function(i) {
-    sum(
-      rmean[i, ] *
-        (log(rmean[i, ]) - log(rmean[i + width, ])) *
-        grid,
-      na.rm = TRUE
-    )
-  })
+  kl <- vapply(
+    lo,
+    function(i) {
+      sum(
+        rmean[i, ] *
+          (log(rmean[i, ]) - log(rmean[i + width, ])) *
+          grid,
+        na.rm = TRUE
+      )
+    },
+    numeric(1)
+  )
   diffkl <- diff(kl, na.rm = TRUE)
   if (length(diffkl) == 0L) {
     diffkl <- 0
