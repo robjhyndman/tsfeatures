@@ -9,12 +9,18 @@ Authors@R: c(
     person("Thiyanga", "Talagala", role = "aut", comment=c(ORCID = "0000-0002-0656-9789")),
     person("Earo", "Wang", role = "aut", comment=c(ORCID = "0000-0001-6448-5260")),
     person("Yangzhuoran", "Yang", email = "Fin.Yang@monash.edu", role = "aut"),
+    person("Abby", role = "ctb", comment = "GitHub: mgoo"),
     person("Souhaib", "Ben Taieb", role = "ctb"),
+    person("Saurav", "Chakravorty", role = "ctb"),
+    person("Sumit", "Chaturvedi", role = "ctb"),
+    person("Spilios", "Dimakopoulos", role = "ctb"),
     person("Cao", "Hanqing", role="ctb"),
     person("Trent", "Henderson", role = "ctb"),
     person("D K", "Lake", role="ctb"),
     person("Nikolay", "Laptev", role="ctb"),
     person("J R", "Moorman", role="ctb"),
+    person("Maximilian", "Mücke", role = "ctb"),
+    person("Simon", "Müller", role = "ctb"),
     person("Bohan", "Zhang", role = "ctb")
   )
 Description: Methods for extracting various features from time series data. The features provided are those from Hyndman, Wang and Laptev (2013) <doi:10.1109/ICDMW.2015.104>, Kang, Hyndman and Smith-Miles (2017) <doi:10.1016/j.ijforecast.2016.09.004> and from Fulcher, Little and Jones (2013) <doi:10.1098/rsif.2013.0048>. Features include spectral entropy, autocorrelations, measures of the strength of seasonality and trend, and so on. Users can also define their own feature functions.
@@ -49,4 +55,4 @@ BugReports: https://github.com/robjhyndman/tsfeatures/issues
 Roxygen: list(markdown = TRUE, roclets=c('rd', 'collate', 'namespace'))
 VignetteBuilder: knitr
 Encoding: UTF-8
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2

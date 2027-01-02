@@ -32,12 +32,18 @@ Authors:
 
 Other contributors:
 \itemize{
+  \item Abby (GitHub: mgoo) [contributor]
   \item Souhaib Ben Taieb [contributor]
+  \item Saurav Chakravorty [contributor]
+  \item Sumit Chaturvedi [contributor]
+  \item Spilios Dimakopoulos [contributor]
   \item Cao Hanqing [contributor]
   \item Trent Henderson [contributor]
   \item D K Lake [contributor]
   \item Nikolay Laptev [contributor]
   \item J R Moorman [contributor]
+  \item Maximilian Mücke [contributor]
+  \item Simon Müller [contributor]
   \item Bohan Zhang [contributor]
 }
 
